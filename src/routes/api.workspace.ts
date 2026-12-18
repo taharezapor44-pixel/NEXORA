@@ -25,6 +25,21 @@ const json = (value: unknown, status = 200) =>
     headers: { 'Cache-Control': 'no-store' },
   })
 
+function logDatabaseError(label: string, error: unknown) {
+  const cause = (error as any)?.cause
+
+  console.error(label, {
+    message: error instanceof Error ? error.message : String(error),
+    cause: cause?.message,
+    networkErrors: cause?.errors?.map((e: any) => ({
+      code: e.code,
+      address: e.address,
+      port: e.port,
+      syscall: e.syscall,
+    })),
+  })
+}
+
 async function readWorkspace() {
   const db = getDatabase()
 
@@ -68,7 +83,7 @@ export const Route = createFileRoute('/api/workspace')({
 
           return json(workspace)
         } catch (error) {
-          console.error('Workspace GET database error:', error)
+          logDatabaseError('Workspace GET database error:', error)
           return json({ error: 'workspace_unavailable' }, 503)
         }
       },
@@ -137,7 +152,7 @@ export const Route = createFileRoute('/api/workspace')({
                 409,
               )
         } catch (error) {
-          console.error('Workspace PUT database error:', error)
+          logDatabaseError('Workspace PUT database error:', error)
           return json({ error: 'workspace_unavailable' }, 503)
         }
       },
