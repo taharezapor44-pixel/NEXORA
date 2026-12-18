@@ -1,0 +1,29 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+.env
+.netlify
+.tanstack
+test-results/
+playwright-report/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+.output/
+dist/
+
+# Local tools
+.netlify/
+playwright-report/
+test-results/
+
+# Temporary database script
