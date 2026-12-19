@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SectionRouteImport } from './routes/$section'
+import { Route as ApiDbCheckRouteImport } from './routes/api.db-check'
 import { Route as ApiWorkspaceRouteImport } from './routes/api.workspace'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +24,11 @@ const SectionRoute = SectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDbCheckRoute = ApiDbCheckRouteImport.update({
+  id: '/api/db-check',
+  path: '/api/db-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWorkspaceRoute = ApiWorkspaceRouteImport.update({
   id: '/api/workspace',
   path: '/api/workspace',
@@ -32,30 +38,34 @@ const ApiWorkspaceRoute = ApiWorkspaceRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/api/db-check': typeof ApiDbCheckRoute
   '/api/workspace': typeof ApiWorkspaceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/api/db-check': typeof ApiDbCheckRoute
   '/api/workspace': typeof ApiWorkspaceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$section': typeof SectionRoute
+  '/api/db-check': typeof ApiDbCheckRoute
   '/api/workspace': typeof ApiWorkspaceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$section' | '/api/workspace'
+  fullPaths: '/' | '/$section' | '/api/db-check' | '/api/workspace'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$section' | '/api/workspace'
-  id: '__root__' | '/' | '/$section' | '/api/workspace'
+  to: '/' | '/$section' | '/api/db-check' | '/api/workspace'
+  id: '__root__' | '/' | '/$section' | '/api/db-check' | '/api/workspace'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SectionRoute: typeof SectionRoute
+  ApiDbCheckRoute: typeof ApiDbCheckRoute
   ApiWorkspaceRoute: typeof ApiWorkspaceRoute
 }
 
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/db-check': {
+      id: '/api/db-check'
+      path: '/api/db-check'
+      fullPath: '/api/db-check'
+      preLoaderRoute: typeof ApiDbCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/workspace': {
       id: '/api/workspace'
       path: '/api/workspace'
@@ -88,6 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SectionRoute: SectionRoute,
+  ApiDbCheckRoute: ApiDbCheckRoute,
   ApiWorkspaceRoute: ApiWorkspaceRoute,
 }
 export const routeTree = rootRouteImport

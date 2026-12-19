@@ -935,3 +935,105 @@ kbd {
     background-position: -200% 0;
   }
 }
+
+/* NEXORA — Persian Calendar */
+.jalali-date-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #293b32;
+  border-radius: 12px;
+  background: #111a15;
+  color: #e5f5e9;
+  font-family: Vazirmatn, sans-serif;
+  font-size: 14px;
+  direction: rtl;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.jalali-date-input:hover {
+  border-color: #4b8762;
+}
+
+.jalali-date-input:focus {
+  outline: none;
+  border-color: #56c47c;
+  box-shadow: 0 0 0 3px rgba(86, 196, 124, .12);
+}
+
+.rmdp-wrapper {
+  background: #111a15 !important;
+  border: 1px solid #2b4435 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .4) !important;
+  color: #e5f5e9 !important;
+  overflow: hidden;
+  font-family: Vazirmatn, sans-serif !important;
+}
+
+.rmdp-calendar {
+  padding: 12px !important;
+}
+
+.rmdp-header {
+  color: #e5f5e9 !important;
+  font-weight: 700 !important;
+}
+
+.rmdp-week-day {
+  color: #7ea58a !important;
+  font-family: Vazirmatn, sans-serif !important;
+}
+
+.rmdp-day {
+  color: #d5e8da !important;
+}
+
+.rmdp-day span {
+  border-radius: 10px !important;
+  transition: background .15s, color .15s;
+}
+
+.rmdp-day:not(.rmdp-disabled):not(.rmdp-day-hidden) span:hover {
+  background: #243c2d !important;
+  color: #a8f0bc !important;
+}
+
+.rmdp-day.rmdp-selected span {
+  background: #38a663 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(56, 166, 99, .25);
+}
+
+.rmdp-day.rmdp-today span {
+  background: #20372a !important;
+  color: #8de3a7 !important;
+  border: 1px solid #3c8053;
+}
+
+.rmdp-arrow {
+  border-color: #8de3a7 !important;
+}
+
+.rmdp-arrow-container:hover {
+  background: #243c2d !important;
+  box-shadow: none !important;
+}
+
+.rmdp-time-picker {
+  background: #111a15 !important;
+  border-top: 1px solid #2b4435 !important;
+}
+
+.rmdp-time-picker input {
+  background: #1b2920 !important;
+  color: #e5f5e9 !important;
+  border: 1px solid #2b4435 !important;
+  border-radius: 8px !important;
+  font-family: Vazirmatn, sans-serif !important;
+}
+
+.rmdp-rtl {
+  direction: rtl !important;
+}
