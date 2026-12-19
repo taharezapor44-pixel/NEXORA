@@ -19,7 +19,7 @@ export const Route = createFileRoute('/api/db-check')({
           ssl: 'require',
         })
 
-        const db = drizzle(client)
+        const db = drizzle({ client })
 
         try {
           const result = await db.execute(sql`SELECT 1 AS connected`)
@@ -42,3 +42,4 @@ export const Route = createFileRoute('/api/db-check')({
     },
   },
 })
+
