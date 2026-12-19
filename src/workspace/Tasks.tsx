@@ -1,5 +1,4 @@
-﻿import { useState } from 'react'
-import JalaliDatePicker from './JalaliDatePicker'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import {
   CalendarDays,
@@ -59,17 +58,17 @@ export function useTaskActions() {
         return record(revised, lane === 'done' ? 'completed' : 'moved', current)
       },
       lane === 'done'
-        ? tr('ÙˆØ¸ÛŒÙÙ‡ ØªÚ©Ù…ÛŒÙ„ Ø´Ø¯.', 'Task completed.')
-        : tr('ÙˆØ¶Ø¹ÛŒØª ÙˆØ¸ÛŒÙÙ‡ ØªØºÛŒÛŒØ± Ú©Ø±Ø¯.', 'Task status updated.'),
+        ? tr('وظیفه تکمیل شد.', 'Task completed.')
+        : tr('وضعیت وظیفه تغییر کرد.', 'Task status updated.'),
     )
   const remove = (ids: string[], after?: () => void) =>
     confirm({
       title:
         ids.length === 1
-          ? tr('Ø­Ø°Ù ÙˆØ¸ÛŒÙÙ‡ØŸ', 'Delete task?')
-          : tr('Ø­Ø°Ù ÙˆØ¸Ø§ÛŒÙ Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡ØŸ', 'Delete selected tasks?'),
+          ? tr('حذف وظیفه؟', 'Delete task?')
+          : tr('حذف وظایف انتخاب‌شده؟', 'Delete selected tasks?'),
       description: tr(
-        'Ø§ÛŒÙ† Ú©Ø§Ø± Ø¯Ø§Ø¦Ù…ÛŒ Ø§Ø³Øª Ùˆ Ù‚Ø§Ø¨Ù„ Ø¨Ø§Ø²Ú¯Ø´Øª Ù†ÛŒØ³Øª.',
+        'این کار دائمی است و قابل بازگشت نیست.',
         'This action is permanent and cannot be undone.',
       ),
       action: async () => {
@@ -89,14 +88,14 @@ export function useTaskActions() {
               revised,
             )
           },
-          tr('ÙˆØ¸Ø§ÛŒÙ Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡ Ø­Ø°Ù Ø´Ø¯Ù†Ø¯.', 'Selected tasks deleted.'),
+          tr('وظایف انتخاب‌شده حذف شدند.', 'Selected tasks deleted.'),
         )
         if (saved) after?.()
         return saved
       },
     })
   const duplicate = (task: Task) => {
-    const suffix = tr(' (Ú©Ù¾ÛŒ)', ' (copy)')
+    const suffix = tr(' (کپی)', ' (copy)')
     const copy = {
       ...task,
       id: crypto.randomUUID(),
@@ -115,7 +114,7 @@ export function useTaskActions() {
     return save(
       (data) =>
         record({ ...data, tasks: [copy, ...data.tasks] }, 'created', copy),
-      tr('Ù†Ø³Ø®Ù‡â€ŒØ§ÛŒ Ø§Ø² ÙˆØ¸ÛŒÙÙ‡ Ø³Ø§Ø®ØªÙ‡ Ø´Ø¯.', 'Task duplicated.'),
+      tr('نسخه‌ای از وظیفه ساخته شد.', 'Task duplicated.'),
     )
   }
   return { move, remove, duplicate }
@@ -185,13 +184,13 @@ export function TaskEditor({
     event.preventDefault()
     setError('')
     if (!draft.title.trim()) {
-      setError(tr('Ø¹Ù†ÙˆØ§Ù† ÙˆØ¸ÛŒÙÙ‡ Ø±Ø§ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.', 'Enter a task title.'))
+      setError(tr('عنوان وظیفه را وارد کنید.', 'Enter a task title.'))
       return
     }
     const tagList = [
       ...new Set(
         tags
-          .split(/[,ØŒ]/)
+          .split(/[,،]/)
           .map((tag) => tag.trim())
           .filter(Boolean),
       ),
@@ -199,7 +198,7 @@ export function TaskEditor({
     if (tagList.length > 12 || tagList.some((tag) => tag.length > 32)) {
       setError(
         tr(
-          'Ø­Ø¯Ø§Ú©Ø«Ø± Û±Û² Ø¨Ø±Ú†Ø³Ø¨ Ø¨Ø§ Ø·ÙˆÙ„ Û³Û² Ù†ÙˆÛŒØ³Ù‡ ÙˆØ§Ø±Ø¯ Ú©Ù†ÛŒØ¯.',
+          'حداکثر ۱۲ برچسب با طول ۳۲ نویسه وارد کنید.',
           'Use up to 12 tags, each at most 32 characters.',
         ),
       )
@@ -208,7 +207,7 @@ export function TaskEditor({
     const now = new Date().toISOString()
     const reminderDate = reminder ? new Date(reminder) : null
     if (reminderDate && !Number.isFinite(reminderDate.valueOf())) {
-      setError(tr('Ø²Ù…Ø§Ù† ÛŒØ§Ø¯Ø¢ÙˆØ±ÛŒ Ù…Ø¹ØªØ¨Ø± Ù†ÛŒØ³Øª.', 'Enter a valid reminder time.'))
+      setError(tr('زمان یادآوری معتبر نیست.', 'Enter a valid reminder time.'))
       return
     }
     const initial = {
@@ -231,7 +230,7 @@ export function TaskEditor({
     if (!taskSchema.safeParse(item).success) {
       setError(
         tr(
-          'ØªØ§Ø±ÛŒØ®ØŒ Ø²Ù…Ø§Ù† Ùˆ ÙÛŒÙ„Ø¯Ù‡Ø§ÛŒ ÙˆØ¸ÛŒÙÙ‡ Ø±Ø§ Ø¨Ø±Ø±Ø³ÛŒ Ú©Ù†ÛŒØ¯.',
+          'تاریخ، زمان و فیلدهای وظیفه را بررسی کنید.',
           'Check the task fields, date, and time.',
         ),
       )
@@ -253,8 +252,8 @@ export function TaskEditor({
           : record(revised, item.lane === 'done' ? 'completed' : 'moved', item)
       },
       task
-        ? tr('ØªØºÛŒÛŒØ±Ø§Øª ÙˆØ¸ÛŒÙÙ‡ Ø°Ø®ÛŒØ±Ù‡ Ø´Ø¯.', 'Task updated.')
-        : tr('ÙˆØ¸ÛŒÙÙ‡ Ø³Ø§Ø®ØªÙ‡ Ø´Ø¯.', 'Task created.'),
+        ? tr('تغییرات وظیفه ذخیره شد.', 'Task updated.')
+        : tr('وظیفه ساخته شد.', 'Task created.'),
     )
     if (saved) close()
   }
@@ -262,33 +261,33 @@ export function TaskEditor({
   return (
     <Dialog
       title={
-        task ? tr('Ø¬Ø²Ø¦ÛŒØ§Øª ÙˆØ¸ÛŒÙÙ‡', 'Task details') : tr('ÙˆØ¸ÛŒÙÙ‡ Ø¬Ø¯ÛŒØ¯', 'New task')
+        task ? tr('جزئیات وظیفه', 'Task details') : tr('وظیفه جدید', 'New task')
       }
       drawer={!!task}
       onClose={() => {
         if (!saving) close()
       }}
-      closeLabel={tr('Ø¨Ø³ØªÙ†', 'Close')}
+      closeLabel={tr('بستن', 'Close')}
     >
       <form onSubmit={submit} className="dialog-body editor-form">
         {task && (
           <div className="task-editor-meta">
             <LaneBadge lane={task.lane} lang={lang} />
             <span>
-              {tr('Ø§ÛŒØ¬Ø§Ø¯', 'Created')}{' '}
-              {dateLabel(dateKey(new Date(task.createdAt)), lang)} Â·{' '}
+              {tr('ایجاد', 'Created')}{' '}
+              {dateLabel(dateKey(new Date(task.createdAt)), lang)} ·{' '}
               {timeLabel(task.createdAt, lang)}
             </span>
             {task.completedAt && (
               <span>
-                {tr('ØªÚ©Ù…ÛŒÙ„', 'Completed')}{' '}
+                {tr('تکمیل', 'Completed')}{' '}
                 {dateLabel(dateKey(new Date(task.completedAt)), lang)}
               </span>
             )}
           </div>
         )}
         <label>
-          {tr('Ø¹Ù†ÙˆØ§Ù† ÙˆØ¸ÛŒÙÙ‡', 'Task title')}
+          {tr('عنوان وظیفه', 'Task title')}
           <input
             autoFocus
             value={draft.title}
@@ -296,26 +295,26 @@ export function TaskEditor({
             required
             maxLength={140}
             placeholder={tr(
-              'Ú†Ù‡ Ú©Ø§Ø±ÛŒ Ø¨Ø±Ø§ÛŒ Ø§Ù†Ø¬Ø§Ù… Ø¯Ø§Ø±ÛŒØ¯ØŸ',
+              'چه کاری برای انجام دارید؟',
               'What needs to get done?',
             )}
             dir="auto"
           />
         </label>
         <label>
-          {tr('ØªÙˆØ¶ÛŒØ­Ø§Øª', 'Description')}
+          {tr('توضیحات', 'Description')}
           <textarea
             value={draft.description}
             onChange={(event) => update('description', event.target.value)}
             maxLength={5000}
             rows={3}
-            placeholder={tr('Ø¬Ø²Ø¦ÛŒØ§Øª ÛŒØ§ Ø²Ù…ÛŒÙ†Ù‡ Ú©Ø§Ø±â€¦', 'Add details or contextâ€¦')}
+            placeholder={tr('جزئیات یا زمینه کار…', 'Add details or context…')}
             dir="auto"
           />
         </label>
         <div className="fields">
           <label>
-            {tr('Ø§ÙˆÙ„ÙˆÛŒØª', 'Priority')}
+            {tr('اولویت', 'Priority')}
             <select
               value={draft.priority}
               onChange={(event) =>
@@ -330,7 +329,7 @@ export function TaskEditor({
             </select>
           </label>
           <label>
-            {tr('Ù…Ø±Ø­Ù„Ù‡ Ø¨Ø±Ø¯', 'Board stage')}
+            {tr('مرحله برد', 'Board stage')}
             <select
               value={draft.lane}
               onChange={(event) => update('lane', event.target.value as Lane)}
@@ -343,14 +342,14 @@ export function TaskEditor({
             </select>
           </label>
           <label>
-            {tr('Ù¾Ø±ÙˆÚ˜Ù‡', 'Project')}
+            {tr('پروژه', 'Project')}
             <select
               value={draft.projectId ?? ''}
               onChange={(event) =>
                 update('projectId', event.target.value || null)
               }
             >
-              <option value="">{tr('Ø¨Ø¯ÙˆÙ† Ù¾Ø±ÙˆÚ˜Ù‡', 'No project')}</option>
+              <option value="">{tr('بدون پروژه', 'No project')}</option>
               {data?.projects.map((project) => (
                 <option key={project.id} value={project.id}>
                   {titleFor(project, lang)}
@@ -359,7 +358,7 @@ export function TaskEditor({
             </select>
           </label>
           <label>
-            {tr('Ø²Ù…Ø§Ù† ØªØ®Ù…ÛŒÙ†ÛŒ (Ø¯Ù‚ÛŒÙ‚Ù‡)', 'Estimate (minutes)')}
+            {tr('زمان تخمینی (دقیقه)', 'Estimate (minutes)')}
             <input
               dir="ltr"
               type="number"
@@ -373,11 +372,22 @@ export function TaskEditor({
             />
           </label>
           <label>
-            {tr('ØªØ§Ø±ÛŒØ® Ø³Ø±Ø±Ø³ÛŒØ¯', 'Due date')}
-            <JalaliDatePicker value={draft.dueDate ?? ''} onChange={(value) => setDraft({ ...draft, dueDate: value || null, dueTime: value ? draft.dueTime : null })} />
+            {tr('تاریخ سررسید', 'Due date')}
+            <input
+              dir="ltr"
+              type="date"
+              value={draft.dueDate ?? ''}
+              onChange={(event) =>
+                setDraft({
+                  ...draft,
+                  dueDate: event.target.value || null,
+                  dueTime: event.target.value ? draft.dueTime : null,
+                })
+              }
+            />
           </label>
           <label>
-            {tr('Ø³Ø§Ø¹Øª Ø³Ø±Ø±Ø³ÛŒØ¯', 'Due time')}
+            {tr('ساعت سررسید', 'Due time')}
             <input
               dir="ltr"
               type="time"
@@ -390,29 +400,34 @@ export function TaskEditor({
           </label>
         </div>
         <label>
-          {tr('ÛŒØ§Ø¯Ø¢ÙˆØ±ÛŒ Ø¯Ø± Ø¨Ø±Ù†Ø§Ù…Ù‡', 'In-app reminder')}
-          <JalaliDatePicker value={reminder} withTime onChange={setReminder} />
+          {tr('یادآوری در برنامه', 'In-app reminder')}
+          <input
+            dir="ltr"
+            type="datetime-local"
+            value={reminder}
+            onChange={(event) => setReminder(event.target.value)}
+          />
           <small className="muted">
-            {tr('Ù‡Ù†Ú¯Ø§Ù…ÛŒ Ú©Ù‡ Ù†Ú©Ø³ÙˆØ±Ø§ Ø¨Ø§Ø² Ø§Ø³Øª.', 'Shown when NEXORA is open.')}
+            {tr('هنگامی که نکسورا باز است.', 'Shown when NEXORA is open.')}
           </small>
         </label>
         <label>
-          {tr('Ø¨Ø±Ú†Ø³Ø¨â€ŒÙ‡Ø§', 'Tags')}
+          {tr('برچسب‌ها', 'Tags')}
           <input
             value={tags}
             onChange={(event) => setTags(event.target.value)}
-            placeholder={tr('Ø·Ø±Ø§Ø­ÛŒØŒ Ø¨Ø±Ù†Ø§Ù…Ù‡â€ŒØ±ÛŒØ²ÛŒ', 'Design, Planning')}
+            placeholder={tr('طراحی، برنامه‌ریزی', 'Design, Planning')}
             dir="auto"
             maxLength={410}
           />
         </label>
         <fieldset className="subtasks">
-          <legend>{tr('Ø²ÛŒØ±ÙˆØ¸Ø§ÛŒÙ', 'Subtasks')}</legend>
+          <legend>{tr('زیروظایف', 'Subtasks')}</legend>
           {draft.subtasks.map((item) => (
             <div className="subtask" key={item.id}>
               <input
                 type="checkbox"
-                aria-label={tr('ØªÚ©Ù…ÛŒÙ„ Ø²ÛŒØ±ÙˆØ¸ÛŒÙÙ‡', 'Complete subtask')}
+                aria-label={tr('تکمیل زیروظیفه', 'Complete subtask')}
                 checked={item.done}
                 onChange={(event) =>
                   update(
@@ -426,7 +441,7 @@ export function TaskEditor({
                 }
               />
               <input
-                aria-label={tr('Ø¹Ù†ÙˆØ§Ù† Ø²ÛŒØ±ÙˆØ¸ÛŒÙÙ‡', 'Subtask title')}
+                aria-label={tr('عنوان زیروظیفه', 'Subtask title')}
                 dir="auto"
                 required
                 maxLength={140}
@@ -445,7 +460,7 @@ export function TaskEditor({
               <button
                 className="icon-btn"
                 type="button"
-                aria-label={tr('Ø­Ø°Ù Ø²ÛŒØ±ÙˆØ¸ÛŒÙÙ‡', 'Remove subtask')}
+                aria-label={tr('حذف زیروظیفه', 'Remove subtask')}
                 onClick={() =>
                   update(
                     'subtasks',
@@ -462,8 +477,8 @@ export function TaskEditor({
               value={subtask}
               dir="auto"
               onChange={(event) => setSubtask(event.target.value)}
-              placeholder={tr('Ø§ÙØ²ÙˆØ¯Ù† Ø²ÛŒØ±ÙˆØ¸ÛŒÙÙ‡â€¦', 'Add a subtaskâ€¦')}
-              aria-label={tr('Ø²ÛŒØ±ÙˆØ¸ÛŒÙÙ‡ Ø¬Ø¯ÛŒØ¯', 'New subtask')}
+              placeholder={tr('افزودن زیروظیفه…', 'Add a subtask…')}
+              aria-label={tr('زیروظیفه جدید', 'New subtask')}
               maxLength={140}
               onKeyDown={(event) => {
                 if (event.key === 'Enter') {
@@ -479,7 +494,7 @@ export function TaskEditor({
               disabled={!subtask.trim() || draft.subtasks.length >= 60}
             >
               <Plus size={16} />
-              {tr('Ø§ÙØ²ÙˆØ¯Ù†', 'Add')}
+              {tr('افزودن', 'Add')}
             </button>
           </div>
         </fieldset>
@@ -494,8 +509,8 @@ export function TaskEditor({
               <button
                 type="button"
                 className="icon-btn"
-                title={tr('ØªÚ©Ø«ÛŒØ±', 'Duplicate')}
-                aria-label={tr('ØªÚ©Ø«ÛŒØ±', 'Duplicate')}
+                title={tr('تکثیر', 'Duplicate')}
+                aria-label={tr('تکثیر', 'Duplicate')}
                 disabled={saving}
                 onClick={async () => {
                   if (await duplicate(task)) close()
@@ -506,8 +521,8 @@ export function TaskEditor({
               <button
                 type="button"
                 className="icon-btn late"
-                title={tr('Ø­Ø°Ù', 'Delete')}
-                aria-label={tr('Ø­Ø°Ù', 'Delete')}
+                title={tr('حذف', 'Delete')}
+                aria-label={tr('حذف', 'Delete')}
                 disabled={saving}
                 onClick={() => {
                   close()
@@ -524,15 +539,15 @@ export function TaskEditor({
             disabled={saving}
             onClick={close}
           >
-            {tr('Ø§Ù†ØµØ±Ø§Ù', 'Cancel')}
+            {tr('انصراف', 'Cancel')}
           </button>
           <button className="button primary" type="submit" disabled={saving}>
             <Check size={16} />
             {saving
-              ? tr('Ø¯Ø± Ø­Ø§Ù„ Ø°Ø®ÛŒØ±Ù‡â€¦', 'Savingâ€¦')
+              ? tr('در حال ذخیره…', 'Saving…')
               : task
-                ? tr('Ø°Ø®ÛŒØ±Ù‡ ØªØºÛŒÛŒØ±Ø§Øª', 'Save changes')
-                : tr('Ø³Ø§Ø®Øª ÙˆØ¸ÛŒÙÙ‡', 'Create task')}
+                ? tr('ذخیره تغییرات', 'Save changes')
+                : tr('ساخت وظیفه', 'Create task')}
           </button>
         </div>
       </form>
@@ -613,7 +628,7 @@ export function Tasks() {
             },
           )
         },
-        tr('ÙˆØ¸Ø§ÛŒÙ Ø§Ù†ØªØ®Ø§Ø¨â€ŒØ´Ø¯Ù‡ Ø¨Ù‡â€ŒØ±ÙˆØ²Ø±Ø³Ø§Ù†ÛŒ Ø´Ø¯Ù†Ø¯.', 'Selected tasks updated.'),
+        tr('وظایف انتخاب‌شده به‌روزرسانی شدند.', 'Selected tasks updated.'),
       )
     )
       setSelected([])
@@ -622,9 +637,9 @@ export function Tasks() {
   return (
     <>
       <Heading
-        title={tr('ÙˆØ¸Ø§ÛŒÙ Ù…Ù†', 'My tasks')}
+        title={tr('وظایف من', 'My tasks')}
         description={tr(
-          'Ù‡Ù…Ù‡ Ú©Ø§Ø±Ù‡Ø§ØŒ Ø§Ø² Ø§ÙˆÙ„ÛŒÙ† Ø§ÛŒØ¯Ù‡ ØªØ§ Ø¢Ø®Ø±ÛŒÙ† ØªÛŒÚ©.',
+          'همه کارها، از اولین ایده تا آخرین تیک.',
           'Everything from the first idea to the final checkmark.',
         )}
         icon={ListTodo}
@@ -635,7 +650,7 @@ export function Tasks() {
             disabled={!data}
           >
             <Plus size={17} />
-            {tr('ÙˆØ¸ÛŒÙÙ‡ Ø¬Ø¯ÛŒØ¯', 'New task')}
+            {tr('وظیفه جدید', 'New task')}
           </button>
         }
       />
@@ -646,18 +661,18 @@ export function Tasks() {
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={tr('Ø¬Ø³ØªØ¬ÙˆÛŒ ÙˆØ¸Ø§ÛŒÙâ€¦', 'Search tasksâ€¦')}
-              aria-label={tr('Ø¬Ø³ØªØ¬ÙˆÛŒ ÙˆØ¸Ø§ÛŒÙ', 'Search tasks')}
+              placeholder={tr('جستجوی وظایف…', 'Search tasks…')}
+              aria-label={tr('جستجوی وظایف', 'Search tasks')}
             />
           </label>
           <div className="select-filters">
             <SlidersHorizontal className="muted filter-icon" size={16} />
             <select
-              aria-label={tr('Ø§ÙˆÙ„ÙˆÛŒØª', 'Priority')}
+              aria-label={tr('اولویت', 'Priority')}
               value={priority}
               onChange={(event) => setPriority(event.target.value)}
             >
-              <option value="">{tr('Ù‡Ù…Ù‡ Ø§ÙˆÙ„ÙˆÛŒØªâ€ŒÙ‡Ø§', 'All priorities')}</option>
+              <option value="">{tr('همه اولویت‌ها', 'All priorities')}</option>
               {priorities.map((item) => (
                 <option key={item} value={item}>
                   {tr(...priorityNames[item])}
@@ -665,11 +680,11 @@ export function Tasks() {
               ))}
             </select>
             <select
-              aria-label={tr('ÙˆØ¶Ø¹ÛŒØª', 'Status')}
+              aria-label={tr('وضعیت', 'Status')}
               value={status}
               onChange={(event) => setStatus(event.target.value)}
             >
-              <option value="">{tr('Ù‡Ù…Ù‡ ÙˆØ¶Ø¹ÛŒØªâ€ŒÙ‡Ø§', 'All statuses')}</option>
+              <option value="">{tr('همه وضعیت‌ها', 'All statuses')}</option>
               {(['todo', 'progress', 'done'] as const).map((item) => (
                 <option key={item} value={item}>
                   {tr(...laneNames[item])}
@@ -677,12 +692,12 @@ export function Tasks() {
               ))}
             </select>
             <select
-              aria-label={tr('Ù¾Ø±ÙˆÚ˜Ù‡', 'Project')}
+              aria-label={tr('پروژه', 'Project')}
               value={project}
               onChange={(event) => setProject(event.target.value)}
             >
-              <option value="">{tr('Ù‡Ù…Ù‡ Ù¾Ø±ÙˆÚ˜Ù‡â€ŒÙ‡Ø§', 'All projects')}</option>
-              <option value="none">{tr('Ø¨Ø¯ÙˆÙ† Ù¾Ø±ÙˆÚ˜Ù‡', 'No project')}</option>
+              <option value="">{tr('همه پروژه‌ها', 'All projects')}</option>
+              <option value="none">{tr('بدون پروژه', 'No project')}</option>
               {data?.projects.map((item) => (
                 <option key={item.id} value={item.id}>
                   {titleFor(item, lang)}
@@ -690,36 +705,36 @@ export function Tasks() {
               ))}
             </select>
             <select
-              aria-label={tr('ØªØ§Ø±ÛŒØ®', 'Date')}
+              aria-label={tr('تاریخ', 'Date')}
               value={date}
               onChange={(event) => setDate(event.target.value)}
             >
-              <option value="">{tr('Ù‡Ù…Ù‡ ØªØ§Ø±ÛŒØ®â€ŒÙ‡Ø§', 'All dates')}</option>
-              <option value="today">{tr('Ø§Ù…Ø±ÙˆØ²', 'Today')}</option>
-              <option value="week">{tr('Ù‡ÙØª Ø±ÙˆØ² Ø¢ÛŒÙ†Ø¯Ù‡', 'Next 7 days')}</option>
-              <option value="late">{tr('Ø¹Ù‚Ø¨â€ŒØ§ÙØªØ§Ø¯Ù‡', 'Overdue')}</option>
-              <option value="none">{tr('Ø¨Ø¯ÙˆÙ† ØªØ§Ø±ÛŒØ®', 'Undated')}</option>
+              <option value="">{tr('همه تاریخ‌ها', 'All dates')}</option>
+              <option value="today">{tr('امروز', 'Today')}</option>
+              <option value="week">{tr('هفت روز آینده', 'Next 7 days')}</option>
+              <option value="late">{tr('عقب‌افتاده', 'Overdue')}</option>
+              <option value="none">{tr('بدون تاریخ', 'Undated')}</option>
             </select>
             <select
-              aria-label={tr('Ù…Ø±ØªØ¨â€ŒØ³Ø§Ø²ÛŒ', 'Sort by')}
+              aria-label={tr('مرتب‌سازی', 'Sort by')}
               value={sort}
               onChange={(event) => setSort(event.target.value)}
             >
-              <option value="deadline">{tr('Ø³Ø±Ø±Ø³ÛŒØ¯', 'Due date')}</option>
-              <option value="newest">{tr('ØªØ§Ø²Ù‡â€ŒØªØ±ÛŒÙ†', 'Newest')}</option>
-              <option value="priority">{tr('Ø§ÙˆÙ„ÙˆÛŒØª', 'Priority')}</option>
-              <option value="title">{tr('Ø¹Ù†ÙˆØ§Ù†', 'Title')}</option>
+              <option value="deadline">{tr('سررسید', 'Due date')}</option>
+              <option value="newest">{tr('تازه‌ترین', 'Newest')}</option>
+              <option value="priority">{tr('اولویت', 'Priority')}</option>
+              <option value="title">{tr('عنوان', 'Title')}</option>
             </select>
           </div>
         </div>
         <div className="task-table-meta">
           <span>
-            {number(results.length)} {tr('ÙˆØ¸ÛŒÙÙ‡', 'tasks')}
+            {number(results.length)} {tr('وظیفه', 'tasks')}
           </span>
           {selectedVisible.length > 0 && (
             <div className="bulk-actions">
               <strong>
-                {number(selectedVisible.length)} {tr('Ø§Ù†ØªØ®Ø§Ø¨ Ø´Ø¯Ù‡', 'selected')}
+                {number(selectedVisible.length)} {tr('انتخاب شده', 'selected')}
               </strong>
               <button
                 className="button quiet"
@@ -727,14 +742,14 @@ export function Tasks() {
                 onClick={() => void bulk('done')}
               >
                 <Check size={15} />
-                {tr('ØªÚ©Ù…ÛŒÙ„', 'Complete')}
+                {tr('تکمیل', 'Complete')}
               </button>
               <button
                 className="button quiet"
                 disabled={saving}
                 onClick={() => void bulk('todo')}
               >
-                {tr('Ø¨Ø§Ø²Ú¯Ø´Ø§ÛŒÛŒ', 'Reopen')}
+                {tr('بازگشایی', 'Reopen')}
               </button>
               <button
                 className="button quiet late"
@@ -742,7 +757,7 @@ export function Tasks() {
                 onClick={() => remove(selectedVisible, () => setSelected([]))}
               >
                 <Trash2 size={15} />
-                {tr('Ø­Ø°Ù', 'Delete')}
+                {tr('حذف', 'Delete')}
               </button>
             </div>
           )}
@@ -756,7 +771,7 @@ export function Tasks() {
                     <input
                       type="checkbox"
                       aria-label={tr(
-                        'Ø§Ù†ØªØ®Ø§Ø¨ Ù‡Ù…Ù‡ ÙˆØ¸Ø§ÛŒÙ Ù‚Ø§Ø¨Ù„ Ù…Ø´Ø§Ù‡Ø¯Ù‡',
+                        'انتخاب همه وظایف قابل مشاهده',
                         'Select all visible tasks',
                       )}
                       checked={all}
@@ -765,12 +780,12 @@ export function Tasks() {
                       }
                     />
                   </th>
-                  <th scope="col">{tr('ÙˆØ¸ÛŒÙÙ‡', 'Task')}</th>
-                  <th scope="col">{tr('ÙˆØ¶Ø¹ÛŒØª', 'Status')}</th>
-                  <th scope="col">{tr('Ø§ÙˆÙ„ÙˆÛŒØª', 'Priority')}</th>
-                  <th scope="col">{tr('Ù¾Ø±ÙˆÚ˜Ù‡', 'Project')}</th>
+                  <th scope="col">{tr('وظیفه', 'Task')}</th>
+                  <th scope="col">{tr('وضعیت', 'Status')}</th>
+                  <th scope="col">{tr('اولویت', 'Priority')}</th>
+                  <th scope="col">{tr('پروژه', 'Project')}</th>
                   <th scope="col">
-                    <CalendarDays size={14} /> {tr('Ø³Ø±Ø±Ø³ÛŒØ¯', 'Due date')}
+                    <CalendarDays size={14} /> {tr('سررسید', 'Due date')}
                   </th>
                 </tr>
               </thead>
@@ -785,7 +800,7 @@ export function Tasks() {
                         <input
                           type="checkbox"
                           checked={selected.includes(task.id)}
-                          aria-label={`${tr('Ø§Ù†ØªØ®Ø§Ø¨', 'Select')}: ${titleFor(task, lang)}`}
+                          aria-label={`${tr('انتخاب', 'Select')}: ${titleFor(task, lang)}`}
                           onChange={() => toggle(task.id)}
                         />
                       </td>
@@ -795,8 +810,8 @@ export function Tasks() {
                             done={task.lane === 'done'}
                             label={
                               task.lane === 'done'
-                                ? tr('Ø¨Ø§Ø²Ú¯Ø´Ø§ÛŒÛŒ ÙˆØ¸ÛŒÙÙ‡', 'Reopen task')
-                                : tr('ØªÚ©Ù…ÛŒÙ„ ÙˆØ¸ÛŒÙÙ‡', 'Complete task')
+                                ? tr('بازگشایی وظیفه', 'Reopen task')
+                                : tr('تکمیل وظیفه', 'Complete task')
                             }
                             onClick={() =>
                               void move(
@@ -827,7 +842,7 @@ export function Tasks() {
                             {titleFor(item, lang)}
                           </span>
                         ) : (
-                          <span className="muted">â€”</span>
+                          <span className="muted">—</span>
                         )}
                       </td>
                       <td>
@@ -841,9 +856,9 @@ export function Tasks() {
           </div>
         ) : data ? (
           <Empty
-            title={tr('ÙˆØ¸ÛŒÙÙ‡â€ŒØ§ÛŒ Ù¾ÛŒØ¯Ø§ Ù†Ø´Ø¯', 'No matching tasks')}
+            title={tr('وظیفه‌ای پیدا نشد', 'No matching tasks')}
             detail={tr(
-              'ÙÛŒÙ„ØªØ±Ù‡Ø§ Ø±Ø§ ØªØºÛŒÛŒØ± Ø¯Ù‡ÛŒØ¯ ÛŒØ§ ÙˆØ¸ÛŒÙÙ‡ Ø¬Ø¯ÛŒØ¯ÛŒ Ø¨Ø³Ø§Ø²ÛŒØ¯.',
+              'فیلترها را تغییر دهید یا وظیفه جدیدی بسازید.',
               'Adjust your filters or create a new task.',
             )}
             icon={ListTodo}
@@ -851,12 +866,10 @@ export function Tasks() {
         ) : (
           <div
             className="skeleton large"
-            aria-label={tr('Ø¯Ø± Ø­Ø§Ù„ Ø¨Ø§Ø±Ú¯ÛŒØ±ÛŒ', 'Loading')}
+            aria-label={tr('در حال بارگیری', 'Loading')}
           />
         )}
       </section>
     </>
   )
 }
-
-
